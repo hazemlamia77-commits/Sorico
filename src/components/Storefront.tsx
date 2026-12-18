@@ -8,6 +8,7 @@ import {
   ShoppingBasket, Soup, Sparkles, SprayCan, Star, Truck, X,
 } from 'lucide-react';
 import { categories, formatPrice, products as fallbackProducts, social } from '../data';
+import { assetUrl } from '../utils/assets';
 import type { CartItem, CategoryId, CustomerDetails, Order, Product } from '../types';
 import Logo, { LogoMark } from './Logo';
 import ProductCard from './ProductCard';
@@ -148,12 +149,12 @@ export default function Storefront({ products, cart, onAdd, onUpdateCart, onRemo
               </div>
             </motion.div>
             <motion.div className="hero-visual" initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9, delay: 0.15 }}>
-              <Suspense fallback={<div className="hero-fallback"><LogoMark animated className="hero-fallback__logo" /><img src="/images/pringles.webp" alt="برينغلز" /></div>}>
+              <Suspense fallback={<div className="hero-fallback"><LogoMark animated className="hero-fallback__logo" /><img src={assetUrl('/images/pringles.webp')} alt="برينغلز" /></div>}>
                 <HeroScene />
               </Suspense>
               <motion.div className="floating-note floating-note--top" animate={{ y: [0, -8, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}><span><BadgeCheck size={20} /></span><div><strong>الأصلي... وبس</strong><small>جودة تختارها بعناية</small></div></motion.div>
               <motion.button className="floating-product" onClick={() => setSelectedProduct(products.find((p) => p.id === 'pringles-original') || fallbackProducts[0])} animate={{ y: [0, 7, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}>
-                <div className="floating-product__image"><img src="/images/pringles.webp" alt="" /></div><div><small>الأكثر طلبًا</small><strong>برينغلز أوريجينال</strong><span dir="ltr">{formatPrice(2.75)} <ArrowUpLeft size={13} /></span></div>
+                <div className="floating-product__image"><img src={assetUrl('/images/pringles.webp')} alt="" /></div><div><small>الأكثر طلبًا</small><strong>برينغلز أوريجينال</strong><span dir="ltr">{formatPrice(2.75)} <ArrowUpLeft size={13} /></span></div>
               </motion.button>
               <div className="hero-visual__caption"><span>01</span><p>تجربة تسوق<br /><strong>تستحقها نكهتك</strong></p></div>
             </motion.div>
@@ -192,7 +193,7 @@ export default function Storefront({ products, cart, onAdd, onUpdateCart, onRemo
         <section className="story-section section" id="about">
           <div className="container story-section__grid">
             <motion.div className="story-visual" initial={{ opacity: 0, x: 35 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-              <div className="story-visual__backdrop" /><img className="story-visual__image" src="/images/soriaco-original.jpg" alt="شعار شركة سورياكو لتجارة المواد الغذائية" />
+              <div className="story-visual__backdrop" /><img className="story-visual__image" src={assetUrl('/images/soriaco-original.jpg')} alt="شعار شركة سورياكو لتجارة المواد الغذائية" />
               <motion.div className="award-card" animate={{ y: [0, -7, 0] }} transition={{ duration: 4.5, repeat: Infinity }}><span><Award size={28} /></span><div><small>إنجاز نفخر به</small><strong>المركز الأول</strong><p>جائزة إخراجات تركيا</p></div></motion.div>
               <div className="story-visual__stamp"><LogoMark light animated /><span>حِرفية الاختيار<br />منذ البداية</span></div>
             </motion.div>
@@ -219,7 +220,7 @@ export default function Storefront({ products, cart, onAdd, onUpdateCart, onRemo
 
         <section className="social-section section">
           <div className="container social-card">
-            <div className="social-card__visual"><div className="social-card__circle" /><img src="/images/pringles-sour.webp" alt="برينغلز من تشكيلة سورياكو" /><img className="social-card__secondary" src="/images/doritos.webp" alt="دوريتوس" /><span className="social-card__play"><Play fill="currentColor" /></span></div>
+            <div className="social-card__visual"><div className="social-card__circle" /><img src={assetUrl('/images/pringles-sour.webp')} alt="برينغلز من تشكيلة سورياكو" /><img className="social-card__secondary" src={assetUrl('/images/doritos.webp')} alt="دوريتوس" /><span className="social-card__play"><Play fill="currentColor" /></span></div>
             <div className="social-card__copy"><span className="eyebrow"><Instagram size={15} /> من واقع حضورنا الرقمي</span><h2>نكهة واحدة،<br /><em>وصل صداها إلى الملايين.</em></h2><p>فيديو برينغلز بمناسبة مونديال 2026 كان أحد أبرز منشورات حسابنا، ونفخر أن مجتمع سورياكو يتفاعل مع ما نشاركه كل يوم.</p><div className="social-metrics"><div><strong dir="ltr">1.4M+</strong><span>مشاهدة</span></div><div><strong dir="ltr">2,042</strong><span>إعجاب</span></div><div><strong dir="ltr">100</strong><span>تعليق</span></div></div><a className="button button--dark" href="https://instagram.com/p/DZsorfkg_s-" target="_blank" rel="noreferrer"><Instagram size={18} /> شاهد المنشور على إنستغرام <ArrowUpLeft size={17} /></a></div>
           </div>
         </section>

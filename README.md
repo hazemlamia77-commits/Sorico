@@ -14,12 +14,21 @@ npm run dev -- --port 5173
 - بناء الإنتاج: `npm run build`
 - معاينة بناء الإنتاج: `npm run preview`
 
+## النشر على GitHub Pages
+
+- الرابط: **https://hazemlamia77-commits.github.io/Sorico/**
+- من إعدادات المستودع: **Settings → Pages → Build and deployment → Source → GitHub Actions**، وليس «Deploy from a branch».
+- يوجد workflow جاهز في `.github/workflows/deploy-pages.yml`؛ يشغّل `npm ci` ثم يبني المشروع باستخدام `VITE_BASE_PATH=/Sorico/`، ويتحقق من ملفات الإنتاج قبل رفع مجلد `dist` ونشره عبر `actions/deploy-pages`.
+- يعمل النشر تلقائيًا عند الدفع إلى `main` أو فرع المعاينة `arena/ea617a40-sorico`، ويمكن تشغيله يدويًا من **Actions → Deploy Soriaco to GitHub Pages → Run workflow**.
+- تستخدم دالة `assetUrl` في `src/utils/assets.ts` قيمة `import.meta.env.BASE_URL` لضمان عمل الصور والأيقونة تحت مسار المشروع الفرعي، بينما تبقى المعاينة المحلية على الجذر `/`.
+- لبناء النسخة نفسها محليًا: `VITE_BASE_PATH=/Sorico/ npm run build` ثم `VITE_BASE_PATH=/Sorico/ npm run preview` وفتح `/Sorico/`.
+
 ## دخول CRM التجريبي
 
 - **اسم المستخدم:** `admin`
 - **كلمة المرور:** `Soriaco@2026`
 
-توجد أيضًا زر «تعبئة البيانات تلقائيًا» داخل شاشة الدخول.
+يوجد أيضًا زر «تعبئة البيانات تلقائيًا» داخل شاشة الدخول.
 
 > **مهم:** هذه نسخة واجهة أمامية تجريبية. المصادقة والطلبات والمخزون والعملاء وطلبات عروض الأسعار تُحفظ في `localStorage` على المتصفح الحالي. بيانات الدخول الظاهرة والمصادقة المحلية ليست آلية أمان مناسبة للإنتاج، ولا يتم إرسال الطلبات إلى خادم خارجي.
 
